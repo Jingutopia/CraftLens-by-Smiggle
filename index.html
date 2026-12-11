@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>&lt;model-viewer&gt; template</title>
+    <meta charset="utf-8">
+    <meta name="description" content="&lt;model-viewer&gt; template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+	</head>
+  <body>
+  
+      <div class="top-left-logo">
+    <img src="CraftLens.png">
+	</div>
+    <!-- <model-viewer> HTML element -->
+    <model-viewer src="Testing 4.0.glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="poster.png" shadow-intensity="1" animation-name="Open" camera-orbit="-416.7deg 45.35deg 0.6231m" field-of-view="20deg" id='gear'>
+      
+	
+
+
+	
+	   <button class="Hotspot" slot="hotspot-5" data-position="-0.10050144992781385m 0.06586214300790533m 0.49486339589782896m" data-normal="-8.083129180346527e-17m 0.9999999999999911m 1.3435883843274952e-7m" data-visibility-attribute="visible"
+	   onMouseOver="addhotspot1()" onMouseOut="removehotspot1()" >
+          <div class="HotspotAnnotation" id="hotspot-5" style="visibility:hidden">LightBox Screen</div>
+      </button>
+	  
+	  
+	  <button class="Hotspot" slot="hotspot-6" data-position="-0.09943352691885894m 0.014778004801946722m 0.5512611546296169m" data-normal="9.264095779659144e-17m -0.15879013897595196m 0.9873123577490551m" data-visibility-attribute="visible" 
+	  onMouseOver="addhotspot2()" onMouseOut="removehotspot2()"  >
+          <div class="HotspotAnnotation" id="hotspot-6" style="visibility:hidden">Casing</div>
+      </button>
+	  
+	  
+	  <button class="Hotspot" slot="hotspot-7" data-position="-0.22525030811793156m 0.03646754919124005m 0.5360158010534904m" data-normal="-0.6885912465320859m 9.743027204781427e-8m 0.7251497053708141m" data-visibility-attribute="visible" 
+	  onMouseOver="addhotspot3()" onMouseOut="removehotspot3()"  >
+          <div class="HotspotAnnotation" id="hotspot-7" style="visibility:hidden">Storage</div>
+      </button>
+	  
+	  
+      <div class="progress-bar hide" slot="progress-bar">
+          <div class="update-bar"></div>
+      </div>
+      <button slot="ar-button" id="ar-button">
+          View in your space
+      </button>
+      <div id="ar-prompt">
+          <img src="ar_hand_prompt.png">
+      </div>
+	  
+	 
+	  
+<div class="sidebar">
+
+  <div class="sidebar-title">
+   CraftLens Studio
+  </div>
+
+  <div class="sidebar-section views">
+    <h3>Views</h3>
+    <div class="sidebar-buttons">
+       <div class="sidebar-section views">
+	  <div> 
+	  <button onClick="setOrbit('-450.1deg 2.408deg 0.6922m')"> Top </button>
+	  <button onClick="setOrbit('-422.7deg 64.01deg 0.6922m')"> Side </button>
+	  <button onClick="setOrbit('-216.8deg 61.81deg 0.6922m')"> Back </button>
+	  </div>
+	  </div>
+    </div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section variants">
+    <h3>Variants</h3>
+    <div class="sidebar-buttons">
+        <div class="sidebar-section variants">
+	  <div>
+	  <button onClick="VBtn01()">V1</button>
+	  <button onClick="VBtn02()">V2</button>
+	  <button onClick="VBtn03()">V3</button>
+	  </div>
+	  </div>
+    </div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section controls">
+    <h3>Animations</h3>
+    <div class="sidebar-buttons">
+     <div class="sidebar-section controls">
+	  <div>
+	  <button id="default1Btn" onClick="Btn01()">Explode</button>
+	  <button id="default2Btn" onClick="Btn02()">Open</button>
+	  <button onclick="toggleAnimation()">Play / Pause</button>
+	  <button onclick="resetAnimation()">Reset</button>
+	  </div>
+	  </div>
+    </div>
+  </div>
+
+</div>
+
+	  
+	  
+	  
+    </model-viewer>  
+	
+
+	
+	
+	<script>
+	function addhotspot1(){
+	document.getElementById("hotspot-5").style.visibility="visible";}
+	function removehotspot1(){
+	document.getElementById("hotspot-5").style.visibility="hidden";}
+	function addhotspot2(){
+	document.getElementById("hotspot-6").style.visibility="visible";}
+	function removehotspot2(){
+	document.getElementById("hotspot-6").style.visibility="hidden";}
+	function addhotspot3(){
+	document.getElementById("hotspot-7").style.visibility="visible";}
+	function removehotspot3(){
+	document.getElementById("hotspot-7").style.visibility="hidden";}
+	</script>
+	
+	
+	
+	<script>
+	function setOrbit(orbit)
+	{document.getElementById('gear').cameraOrbit = orbit;}
+	</script>
+	
+	<script>
+	function VBtn01() {
+	document.getElementById('gear').variantName = "V1";}
+	function VBtn02() {
+	document.getElementById('gear').variantName = "V2";}
+	function VBtn03() {
+	document.getElementById('gear').variantName = "V3";}
+	</script>
+	
+	
+	<script>
+	function Btn01()
+	{document.getElementById('gear').pause();
+	document.getElementById('gear').animationName = "Explode";
+	document.getElementById('gear').play(); }
+	function Btn02()
+	{document.getElementById('gear').pause();
+	document.getElementById('gear').animationName = "Open";
+	document.getElementById('gear').play();}
+	function toggleAnimation()
+	{let gear = document.getElementById('gear');
+	if (gear.paused){gear.play();}
+    else{gear.pause();}
+	}
+	function resetAnimation()
+	{let gear = document.getElementById('gear');
+    gear.pause();
+    gear.currentTime = 0;}
+	</script>
+	
+	
+	
+    <script src="script.js"></script>
+    <!-- Loads <model-viewer> for browsers: -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  </body>
+</html>
